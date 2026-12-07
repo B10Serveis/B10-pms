@@ -242,6 +242,46 @@ class PosSession(models.Model):
         if not reservations:
             return []
 
+        # A reservation's billing partner is normally the folio partner. If
+        # it is missing, use a linked guest who is currently onboard so the
+        # POS can charge the stay without asking the cashier to select the
+        # same customer again from the general partner list.
+        checkin_partners = self.env["pms.checkin.partner"].sudo().search_read(
+            [
+                ("reservation_id", "in", reservation_ids),
+                ("state", "=", "onboard"),
+                ("partner_id", "!=", False),
+            ],
+            fields=["reservation_id", "partner_id"],
+            order="id",
+        )
+        checkin_partners_by_reservation = defaultdict(list)
+        for checkin_partner in checkin_partners:
+            reservation_id = checkin_partner["reservation_id"][0]
+            checkin_partners_by_reservation[reservation_id].append(
+                checkin_partner["partner_id"]
+            )
+
+        for reservation in reservations:
+            charge_partner = reservation.get("partner_id")
+            if not charge_partner:
+                guests_by_id = {
+                    guest[0]: guest
+                    for guest in checkin_partners_by_reservation[reservation["id"]]
+                }
+                guest_name = (reservation.get("partner_name") or "").strip().casefold()
+                matching_guests = {}
+                if guest_name:
+                    matching_guests = {
+                        guest[0]: guest
+                        for guest in guests_by_id.values()
+                        if (guest[1] or "").strip().casefold() == guest_name
+                    }
+                candidates = matching_guests or guests_by_id
+                if len(candidates) == 1:
+                    charge_partner = next(iter(candidates.values()))
+            reservation["charge_partner_id"] = charge_partner
+
         # 2. Obtener los servicios relacionados con esas reservas
         service_params = self._loader_params_pms_service()
         service_params["search_params"]["domain"] = [

@@ -8,11 +8,15 @@ const PosPMSLinkPaymentScreen = (PaymentScreen) =>
         async assignReservationPartner(reservation) {
             const order = this.currentOrder;
             if (order.get_partner()) return true;
-            if (!reservation.partner_id) {
+            const reservationPartner =
+                reservation.charge_partner_id || reservation.partner_id;
+            if (!reservationPartner) {
                 await this.selectPartner();
                 return Boolean(order.get_partner());
             }
-            const partnerId = reservation.partner_id[0];
+            const partnerId = Array.isArray(reservationPartner)
+                ? reservationPartner[0]
+                : reservationPartner;
             try {
                 if (!this.env.pos.db.get_partner_by_id(partnerId)) {
                     await this.env.pos._loadPartners([partnerId]);

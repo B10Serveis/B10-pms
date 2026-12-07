@@ -1,3 +1,9 @@
+16.0.2.0.4 (2026-12-07)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* Assignar també el contacte únic del client allotjat quan la reserva no té
+  contacte de facturació, per evitar tornar a demanar el client al TPV.
+
 16.0.2.0.3 (2026-12-07)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

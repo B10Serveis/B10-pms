@@ -21,7 +21,7 @@
 {
     "name": "POS PMS link",
     "summary": "Allows to use PMS reservations on the POS interface",
-    "version": "16.0.2.0.3",
+    "version": "16.0.2.0.4",
     "author": "Batista10, Comunitea Servicios Tecnológicos S.L., Odoo Community Association (OCA)",
     "website": "https://github.com/B10Serveis/B10-pms",
     "license": "AGPL-3",
