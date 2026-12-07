@@ -137,9 +137,9 @@ Carregar consums nous a una reserva
 #. El tiquet necessita un client per al mètode amb «Fraccionar transaccions»
    activat. Si encara no en té, en seleccionar la reserva s'hi assigna
    automàticament el contacte associat a la reserva o, si no n'hi ha, el
-   contacte únic (o coincident pel nom) entre les persones allotjades en estat
-   «A bord». Si no es pot determinar un contacte, el TPV us demanarà que en
-   seleccioneu un. Un client ja seleccionat al tiquet es conserva.
+   contacte únic (o coincident pel nom) entre els hostes enllaçats al registre
+   de check-in. Si no es pot determinar un contacte, el TPV us demanarà que
+   en seleccioneu un. Un client ja seleccionat al tiquet es conserva.
 #. Aneu a la pantalla de pagament. Deixeu desactivada l'opció **«Factura»**:
    la facturació del càrrec es farà des del PMS.
 #. Sense cap altra línia de pagament al tiquet, premeu **«Reserva»**.
@@ -188,8 +188,8 @@ La cerca no mostra reserves fora d'aquest àmbit.
 **Odoo demana un client en validar.**
 
 El mòdul assigna el contacte de la reserva si el tiquet encara no té client.
-Si no n'hi ha, prova amb un contacte de les persones allotjades en estat «A
-bord», sempre que sigui únic o coincideixi amb el nom de la reserva. Si no es
+Si no n'hi ha, prova amb un contacte dels hostes enllaçats al registre de
+check-in, sempre que sigui únic o coincideixi pel nom amb la reserva. Si no es
 pot determinar un contacte d'Odoo enllaçat, cal seleccionar-ne un manualment.
 Un nom escrit a la reserva no equival a un contacte d'Odoo.
 

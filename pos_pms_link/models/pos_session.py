@@ -19,6 +19,8 @@
 ##############################################################################
 
 import logging
+import re
+import unicodedata
 from collections import defaultdict
 
 from odoo import _, fields, models
@@ -26,6 +28,12 @@ from odoo.exceptions import UserError
 from odoo.osv import expression
 
 _logger = logging.getLogger(__name__)
+
+
+def _name_tokens(value):
+    normalized = unicodedata.normalize("NFKD", value or "")
+    ascii_name = normalized.encode("ascii", "ignore").decode("ascii").casefold()
+    return set(re.findall(r"[a-z0-9]+", ascii_name))
 
 
 class PosSession(models.Model):
@@ -243,13 +251,12 @@ class PosSession(models.Model):
             return []
 
         # A reservation's billing partner is normally the folio partner. If
-        # it is missing, use a linked guest who is currently onboard so the
-        # POS can charge the stay without asking the cashier to select the
-        # same customer again from the general partner list.
+        # it is missing, resolve a linked check-in guest when the guest name
+        # matches the reservation name or there is only one possible guest.
         checkin_partners = self.env["pms.checkin.partner"].sudo().search_read(
             [
                 ("reservation_id", "in", reservation_ids),
-                ("state", "=", "onboard"),
+                ("state", "!=", "cancel"),
                 ("partner_id", "!=", False),
             ],
             fields=["reservation_id", "partner_id"],
@@ -269,13 +276,13 @@ class PosSession(models.Model):
                     guest[0]: guest
                     for guest in checkin_partners_by_reservation[reservation["id"]]
                 }
-                guest_name = (reservation.get("partner_name") or "").strip().casefold()
+                guest_name = _name_tokens(reservation.get("partner_name"))
                 matching_guests = {}
                 if guest_name:
                     matching_guests = {
                         guest[0]: guest
                         for guest in guests_by_id.values()
-                        if (guest[1] or "").strip().casefold() == guest_name
+                        if guest_name <= _name_tokens(guest[1])
                     }
                 candidates = matching_guests or guests_by_id
                 if len(candidates) == 1:

@@ -1,8 +1,15 @@
+16.0.2.0.5 (2026-12-07)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* Resoldre el client del càrrec mitjançant hostes enllaçats a la reserva,
+  inclosos els check-ins tancats, i reconèixer noms abreujats inequívocs.
+
 16.0.2.0.4 (2026-12-07)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-* Assignar també el contacte únic del client allotjat quan la reserva no té
-  contacte de facturació, per evitar tornar a demanar el client al TPV.
+* Assignar el contacte del registre de check-in que coincideix amb el nom de
+  la reserva, també quan el check-in ja és tancat, per evitar tornar a demanar
+  el client al TPV.
 
 16.0.2.0.3 (2026-12-07)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

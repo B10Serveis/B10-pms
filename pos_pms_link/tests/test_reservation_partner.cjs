@@ -27,6 +27,15 @@ vm.runInNewContext(fs.readFileSync(path.join(__dirname,
     assert.equal(await screen.assignReservationPartner({partner_id: [4, 'Guest']}), true);
     assert.equal(customer, contact);
     assert.equal(fetches, 1);
+    let manualSelections = 0;
+    screen.selectPartner = async () => {manualSelections++;};
+    customer = null;
+    assert.equal(await screen.assignReservationPartner({
+        partner_id: false,
+        charge_partner_id: [4, 'Guest'],
+    }), true);
+    assert.equal(customer, contact);
+    assert.equal(manualSelections, 0);
     customer = null;
     assert.equal(await screen.assignReservationPartner({partner_id: [4, 'Guest']}), true);
     assert.equal(fetches, 1);
