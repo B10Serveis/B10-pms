@@ -42,6 +42,20 @@ class PosConfig(models.Model):
 
     cash_move_partner = fields.Boolean("Use partner in cash moves", default=False)
 
+    @api.constrains("journal_id", "invoice_journal_id")
+    def _check_simplified_invoice_journals(self):
+        for config in self:
+            if config.journal_id.is_simplified_invoice:
+                raise ValidationError(_(
+                    "The POS session journal must not be a PMS simplified invoice "
+                    "journal. Choose a separate journal for POS session entries."
+                ))
+            if config.invoice_journal_id.is_simplified_invoice:
+                raise ValidationError(_(
+                    "The POS invoice journal must be a regular sales journal, "
+                    "not a PMS simplified invoice journal."
+                ))
+
     @api.constrains(
         "pay_on_reservation", "pay_on_reservation_method_id", "company_id",
         "reservation_allowed_propertie_ids",

@@ -59,6 +59,24 @@ msgid "A reservation requires reservation payment."
 msgstr "Per vincular una reserva, cal carregar-hi el tiquet."
 
 #. module: pos_pms_link
+#. odoo-python
+#: code:addons/pos_pms_link/models/pos_config.py:0
+msgid "The POS session journal must not be a PMS simplified invoice journal. Choose a separate journal for POS session entries."
+msgstr "El diari de sessió del TPV no pot ser el diari de factures simplificades del PMS. Trieu un diari separat per als assentaments del TPV."
+
+#. module: pos_pms_link
+#. odoo-python
+#: code:addons/pos_pms_link/models/pos_config.py:0
+msgid "The POS invoice journal must be a regular sales journal, not a PMS simplified invoice journal."
+msgstr "El diari de factures del TPV ha de ser un diari de venda normal, no el diari de factures simplificades del PMS."
+
+#. module: pos_pms_link
+#. odoo-python
+#: code:addons/pos_pms_link/models/pms_property.py:0
+msgid "The PMS simplified invoice journal cannot be assigned because it is already used by these POS configurations: %s. Configure separate journals for the POS."
+msgstr "No es pot assignar el diari de factures simplificades del PMS perquè ja s’utilitza en aquestes configuracions del TPV: %s. Configureu diaris separats per al TPV."
+
+#. module: pos_pms_link
 #. odoo-javascript
 #: code:addons/pos_pms_link/static/src/xml/Popups/PartnerListPopup.xml:0
 #: code:addons/pos_pms_link/static/src/xml/Popups/PartnerListPopup.xml:0

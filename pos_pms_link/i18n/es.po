@@ -31,6 +31,24 @@ msgid "Adults"
 msgstr "Adultos"
 
 #. module: pos_pms_link
+#. odoo-python
+#: code:addons/pos_pms_link/models/pos_config.py:0
+msgid "The POS session journal must not be a PMS simplified invoice journal. Choose a separate journal for POS session entries."
+msgstr "El diario de sesión del TPV no puede ser el diario de facturas simplificadas del PMS. Seleccione un diario separado para los asientos del TPV."
+
+#. module: pos_pms_link
+#. odoo-python
+#: code:addons/pos_pms_link/models/pos_config.py:0
+msgid "The POS invoice journal must be a regular sales journal, not a PMS simplified invoice journal."
+msgstr "El diario de facturas del TPV debe ser un diario de ventas normal, no el diario de facturas simplificadas del PMS."
+
+#. module: pos_pms_link
+#. odoo-python
+#: code:addons/pos_pms_link/models/pms_property.py:0
+msgid "The PMS simplified invoice journal cannot be assigned because it is already used by these POS configurations: %s. Configure separate journals for the POS."
+msgstr "No se puede asignar el diario de facturas simplificadas del PMS porque ya se utiliza en estas configuraciones del TPV: %s. Configure diarios separados para el TPV."
+
+#. module: pos_pms_link
 #. openerp-web
 #: code:addons/pos_pms_link/static/src/xml/Screens/ReservationListScreen/ReservationDetailsEdit.xml:0
 #, python-format

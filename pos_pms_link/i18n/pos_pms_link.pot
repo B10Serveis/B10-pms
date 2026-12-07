@@ -57,6 +57,24 @@ msgid "A reservation requires reservation payment."
 msgstr ""
 
 #. module: pos_pms_link
+#. odoo-python
+#: code:addons/pos_pms_link/models/pos_config.py:0
+msgid "The POS session journal must not be a PMS simplified invoice journal. Choose a separate journal for POS session entries."
+msgstr ""
+
+#. module: pos_pms_link
+#. odoo-python
+#: code:addons/pos_pms_link/models/pos_config.py:0
+msgid "The POS invoice journal must be a regular sales journal, not a PMS simplified invoice journal."
+msgstr ""
+
+#. module: pos_pms_link
+#. odoo-python
+#: code:addons/pos_pms_link/models/pms_property.py:0
+msgid "The PMS simplified invoice journal cannot be assigned because it is already used by these POS configurations: %s. Configure separate journals for the POS."
+msgstr ""
+
+#. module: pos_pms_link
 #. odoo-javascript
 #: code:addons/pos_pms_link/static/src/xml/Popups/PartnerListPopup.xml:0
 #: code:addons/pos_pms_link/static/src/xml/Popups/PartnerListPopup.xml:0

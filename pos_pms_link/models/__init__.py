@@ -21,6 +21,7 @@
 from . import pos_order
 from . import pms_service_line
 from . import pos_config
+from . import pms_property
 from . import res_config_settings
 from . import pos_payment
 from . import pms_reservation
