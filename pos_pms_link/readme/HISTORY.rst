@@ -1,3 +1,10 @@
+16.0.2.0.3 (2026-12-07)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* Evitar que els diaris de sessió i de factures del TPV siguin diaris de
+  factures simplificades del PMS. Afegir comprovacions a la configuració del
+  TPV i de l'establiment, i filtrar aquests diaris als selectors.
+
 16.0.2.0.2 (2026-10-07)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

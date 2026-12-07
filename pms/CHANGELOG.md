@@ -1,5 +1,11 @@
 # Registre de canvis de PMS
 
+## 16.0.5.1.2 — 2026-12-07
+
+- Aplicar el límit d'import simplificat només a documents de venda. Els
+  assentaments comptables agregats del tancament POS ja no queden bloquejats;
+  les factures simplificades continuen subjectes al límit.
+
 ## 16.0.5.1.1 — 2026-10-09
 
 - Corregir la inicialització catalana de Moment perquè els temps relatius

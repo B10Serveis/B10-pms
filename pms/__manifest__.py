@@ -4,7 +4,7 @@
 {
     "name": "PMS (Property Management System)",
     "summary": "A property management system",
-    "version": "16.0.5.1.1",
+    "version": "16.0.5.1.2",
     "development_status": "Beta",
     "category": "Generic Modules/Property Management System",
     "website": "https://github.com/B10Serveis/B10-pms",
