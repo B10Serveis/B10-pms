@@ -285,7 +285,10 @@ class AccountMove(models.Model):
                     " partner has the complete information required."
                 )
             )
-        if move.journal_id.is_simplified_invoice:
+        if (
+            move.is_sale_document(include_receipts=True)
+            and move.journal_id.is_simplified_invoice
+        ):
             move._check_simplified_restrictions()
         return True
 
